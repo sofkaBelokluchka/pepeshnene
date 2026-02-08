@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Здоровье - DogHelper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Дополнительные стили для страницы здоровья */
+        .health-tip-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .health-tip-modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-tip-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .close-tip-modal:hover {
+            color: #333;
+        }
+        
+        .tips-counter {
+            background: #e8f4fc;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: inline-block;
+            color: #2c3e50;
+            font-size: 0.95rem;
+        }
+        
+        .tips-counter i {
+            color: #3498db;
+            margin-right: 8px;
+        }
+        
+        .tip-category-badge {
+            display: inline-block;
+            background-color: #e8f4fc;
+            color: #3498db;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .vaccination-details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .vaccination-details-table th,
+        .vaccination-details-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .vaccination-details-table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .vaccination-details-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .vaccination-details-table tr:hover {
+            background-color: #e8f4fc;
+        }
+        
+        .no-tips-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+        
+        .no-tips-message i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .error-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: #e74c3c;
+            background: #fff5f5;
+            border-radius: 8px;
+            border: 1px solid #ffcccc;
+        }
+        
+        .health-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 12px 24px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-btn:hover {
+            border-color: #3498db;
+            color: #3498db;
+            transform: translateY(-2px);
+        }
+        
+        .category-btn.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            color: #3498db;
+            font-weight: 500;
+            margin-top: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            color: #2980b9;
+        }
+        
+        .read-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .tip-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .tip-image {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .tip-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tip-card:hover .tip-image img {
+            transform: scale(1.05);
+        }
+        
+        .tip-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tip-content h3 {
+            margin: 10px 0;
+            font-size: 1.3rem;
+            color: #2c3e50;
+        }
+        
+        .tip-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .health-categories {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .category-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .health-tip-modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DogHelper</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+                    <a href="map.html"><i class="fas fa-map-marked-alt"></i> Карта</a>
+                    <a href="services.html"><i class="fas fa-concierge-bell"></i> Услуги</a>
+                    <a href="health.html" class="active"><i class="fas fa-heartbeat"></i> Здоровье</a>
+                    <a href="walking.html"><i class="fas fa-walking"></i> Выгул</a>
+                    <a href="community.html"><i class="fas fa-users"></i> Сообщество</a>
+                    <button class="btn-login" id="loginBtn">
+                        <i class="fas fa-user"></i> Войти
+                    </button>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="health-page">
+        <div class="container">
+            <h1>Здоровье вашей собаки</h1>
+            <p class="page-subtitle">Полезные советы и информация для поддержания здоровья вашего питомца</p>
+            
+            <div class="health-categories">
+                <button class="category-btn active" data-category="all">Все советы</button>
+                <button class="category-btn" data-category="nutrition">Питание</button>
+                <button class="category-btn" data-category="vaccination">Вакцинация</button>
+                <button class="category-btn" data-category="care">Уход</button>
+                <button class="category-btn" data-category="prevention">Профилактика</button>
+                <button class="category-btn" data-category="firstaid">Первая помощь</button>
+            </div>
+            
+            <div id="tipsCounter" class="tips-counter" style="display: none;">
+                <i class="fas fa-info-circle"></i>
+                Найдено советов: <span id="tipsCount">0</span>
+            </div>
+            
+            <div class="tips-grid" id="healthTipsContainer">
+                <!-- Советы будут загружены через JavaScript -->
+            </div>
+            
+            <div class="emergency-section">
+                <h2><i class="fas fa-exclamation-triangle"></i> Экстренные ситуации</h2>
+                <ul class="emergency-list">
+                    <li><strong>Отравление:</strong> Немедленно обратитесь к ветеринару. Сохраните образец того, что съела собака.</li>
+                    <li><strong>Травма:</strong> Ограничьте движение собаки и доставьте в клинику.</li>
+                    <li><strong>Затрудненное дыхание:</strong> Немедленно к ветеринару! Это может быть признаком серьезных проблем.</li>
+                    <li><strong>Судороги:</strong> Уберите предметы вокруг, не трогайте собаку во время приступа, вызовите врача.</li>
+                    <li><strong>Сильное кровотечение:</strong> Наложите давящую повязку и срочно к врачу.</li>
+                </ul>
+                <p style="margin-top: 20px; color: #e74c3c; font-weight: 500;">
+                    <i class="fas fa-phone-alt"></i> Телефон круглосуточной ветеринарной помощи: <strong>+7 (495) 123-45-67</strong>
+                </p>
+            </div>
+            
+            <div class="emergency-section" style="margin-top: 30px;">
+                <h2><i class="fas fa-syringe"></i> Календарь вакцинации</h2>
+                <table class="vaccination-table">
+                    <thead>
+                        <tr>
+                            <th>Возраст</th>
+                            <th>Вакцина</th>
+                            <th>Заболевание</th>
+                            <th>Примечания</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2 месяца</td>
+                            <td>Nobivac DHPPi</td>
+                            <td>Чума, гепатит, парвовироз, парагрипп</td>
+                            <td>Первая вакцинация</td>
+                        </tr>
+                        <tr>
+                            <td>3 месяца</td>
+                            <td>Nobivac DHPPi + Rabies</td>
+                            <td>Чума, гепатит, парвовироз, парагрипп, бешенство</td>
+                            <td>Ревакцинация + бешенство</td>
+                        </tr>
+                        <tr>
+                            <td>12 месяцев</td>
+                            <td>Nobivac DHPPi + Rabies</td>
+                            <td>Чума, гепатит, парвовироз, парагрипп, бешенство</td>
+                            <td>Ежегодная ревакцинация</td>
+                        </tr>
+                        <tr>
+                            <td>Каждый год</td>
+                            <td>Nobivac DHPPi + Rabies</td>
+                            <td>Чума, гепатит, парвовироз, парагрипп, бешенство</td>
+                            <td>Ежегодная ревакцинация</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно для просмотра совета -->
+    <div id="healthTipModal" class="health-tip-modal">
+        <div class="health-tip-modal-content">
+            <span class="close-tip-modal">&times;</span>
+            <div id="tipModalContent">
+                <!-- Контент совета будет загружен сюда -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-paw"></i> DogHelper</h3>
+                    <p>Помогаем владельцам собак с 2025 года</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <a href="index.html">Главная</a>
+                    <a href="map.html">Карта</a>
+                    <a href="services.html">Услуги</a>
+                    <a href="health.html">Здоровье</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <a href="#">Контакты</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-envelope"></i> info@doghelper.ru</p>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 DogHelper. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна входа/регистрации -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+                <p class="form-link">Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Имя</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDogBreed">Порода собаки</label>
+                    <input type="text" id="regDogBreed">
+                </div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Данные советов по здоровью с уникальными изображениями для каждого совета
+        const healthTips = [
+            {
+                id: 1,
+                title: "Правильное питание для щенков",
+                content: "Щенки нуждаются в специальном рационе, богатом белками и кальцием для правильного развития. Кормить следует 4-6 раз в день небольшими порциями.",
+                fullContent: `
+                    <h2>Правильное питание для щенков</h2>
+                    <div class="tip-category-badge">Питание</div>
+                    <p>Щенки растут очень быстро, поэтому их питание должно быть особенно тщательно сбалансированным. Вот основные правила кормления щенков:</p>
+                    <ul>
+                        <li><strong>Частота кормления:</strong> 4-6 раз в день для щенков до 3 месяцев, 3-4 раза в день до 6 месяцев</li>
+                        <li><strong>Качественный белок:</strong> Курица, индейка, говядина, рыба для развития мышц</li>
+                        <li><strong>Кальций:</strong> Для развития костей и зубов. Содержится в специальных кормах</li>
+                        <li><strong>Витамины:</strong> Витамины A, D, E для иммунитета и роста</li>
+                        <li><strong>Избегать:</strong> Шоколад, лук, чеснок, виноград, авокадо, алкоголь</li>
+                    </ul>
+                    <p><strong>Важно:</strong> Всегда должен быть доступ к свежей чистой воде!</p>
+                `,
+                category: "nutrition",
+                imageUrl: "https://img.pikbest.com/photo/20240905/cute-dog-26_10790153.jpg!w700wp"
+            },
+            {
+                id: 2,
+                title: "Сбалансированный рацион для взрослых собак",
+                content: "Взрослые собаки нуждаются в сбалансированном питании с учетом их активности, возраста и породы. Основу рациона должны составлять качественные белки.",
+                fullContent: `
+                    <h2>Сбалансированный рацион для взрослых собак</h2>
+                    <div class="tip-category-badge">Питание</div>
+                    <p>Питание взрослой собаки должно поддерживать ее здоровье и активность:</p>
+                    <ul>
+                        <li><strong>Кормление:</strong> 1-2 раза в день в одно и то же время</li>
+                        <li><strong>Белки:</strong> 18-25% рациона для поддержания мышечной массы</li>
+                        <li><strong>Жиры:</strong> 10-15% для энергии и здоровья кожи</li>
+                        <li><strong>Углеводы:</strong> Клетчатка для правильного пищеварения</li>
+                        <li><strong>Вес:</strong> Контролируйте вес собаки, не допускайте ожирения</li>
+                        <li><strong>Лакомства:</strong> Не более 10% от дневного рациона</li>
+                    </ul>
+                `,
+                category: "nutrition",
+                imageUrl: "https://storage.yandexcloud.net/yac-wh-sb-prod-s3-media-03002/uploads/article/516/65380e8dcb49477ef1d52608ae151e21.jpg"
+            },
+            {
+                id: 3,
+                title: "Полный график вакцинации",
+                content: "Первая вакцинация проводится в возрасте 2 месяцев, повторная - через 3 недели. Ежегодная ревакцинация обязательна для поддержания иммунитета.",
+                fullContent: `
+                    <h2>Полный график вакцинации собак</h2>
+                    <div class="tip-category-badge">Вакцинация</div>
+                    <p>Вакцинация защищает вашу собаку от опасных заболеваний. Следуйте этому графику:</p>
+                    <table class="vaccination-details-table">
+                        <thead>
+                            <tr>
+                                <th>Возраст</th>
+                                <th>Вакцина</th>
+                                <th>Защита от</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>6-8 недель</td>
+                                <td>Первая комплексная</td>
+                                <td>Чума, гепатит, парвовироз</td>
+                            </tr>
+                            <tr>
+                                <td>10-12 недель</td>
+                                <td>Вторая комплексная + бешенство</td>
+                                <td>Чума, гепатит, парвовироз, парагрипп, лептоспироз, бешенство</td>
+                            </tr>
+                            <tr>
+                                <td>14-16 недель</td>
+                                <td>Третья комплексная</td>
+                                <td>Ревакцинация всех компонентов</td>
+                            </tr>
+                            <tr>
+                                <td>12 месяцев</td>
+                                <td>Ежегодная ревакцинация</td>
+                                <td>Все основные заболевания</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Важно:</strong> За 10 дней до вакцинации проведите дегельминтизацию!</p>
+                `,
+                category: "vaccination",
+                imageUrl: "https://storage.yandexcloud.net/yac-wh-sb-prod-s3-media-03002/uploads/article/447/korgi_1023x448.webp"
+            },
+            {
+                id: 4,
+                title: "Ежегодная ревакцинация",
+                content: "Не забывайте о ежегодной ревакцинации. Она необходима для поддержания иммунитета вашей собаки.",
+                fullContent: `
+                    <h2>Ежегодная ревакцинация</h2>
+                    <div class="tip-category-badge">Вакцинация</div>
+                    <p>Ежегодная ревакцинация - обязательная процедура для каждой собаки:</p>
+                    <ul>
+                        <li><strong>Обязательные прививки:</strong> Бешенство (по закону), комплексная вакцина</li>
+                        <li><strong>Сроки:</strong> Ежегодно, лучше в одно и то же время</li>
+                        <li><strong>Подготовка:</strong> Дегельминтизация за 10 дней до вакцинации</li>
+                        <li><strong>После вакцинации:</strong> Наблюдайте за собакой 24 часа</li>
+                        <li><strong>Ветеринарный паспорт:</strong> Все прививки должны быть занесены</li>
+                    </ul>
+                `,
+                category: "vaccination",
+                imageUrl: "https://media.istockphoto.com/id/1482199015/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%81%D1%87%D0%B0%D1%81%D1%82%D0%BB%D0%B8%D0%B2%D1%8B%D0%B9-%D1%89%D0%B5%D0%BD%D0%BE%D0%BA-%D0%B2%D0%B5%D0%BB%D1%8C%D1%88-%D0%BA%D0%BE%D1%80%D0%B3%D0%B8-14-%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C-%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%B0-%D0%BF%D0%BE%D0%B4%D0%BC%D0%B8%D0%B3%D0%B8%D0%B2%D0%B0%D0%B5%D1%82-%D0%B7%D0%B0%D0%B4%D1%8B%D1%85%D0%B0%D0%B5%D1%82%D1%81%D1%8F-%D0%B8-%D1%81%D0%B8%D0%B4%D0%B8%D1%82-%D0%B8%D0%B7%D0%BE%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE-%D0%BD%D0%B0.jpg?s=612x612&w=0&k=20&c=oM8l3E4PPUaJbB5xaEOKFvTk8EW0P1uAKCBULHzO0O4="
+            },
+            {
+                id: 5,
+                title: "Уход за шерстью собаки",
+                content: "Регулярное расчесывание предотвращает образование колтунов и улучшает кровообращение. Частота зависит от типа шерсти.",
+                fullContent: `
+                    <h2>Уход за шерстью собаки</h2>
+                    <div class="tip-category-badge">Уход</div>
+                    <p>Правильный уход за шерстью сохраняет здоровье кожи и красивый вид собаки:</p>
+                    <ul>
+                        <li><strong>Короткошерстные породы:</strong> Расчесывание 1-2 раза в неделю резиновой щеткой</li>
+                        <li><strong>Длинношерстные породы:</strong> Ежедневное расчесывание специальными гребнями</li>
+                        <li><strong>Купание:</strong> Не чаще 1 раза в месяц специальным шампунем для собак</li>
+                        <li><strong>Стрижка:</strong> Регулярная стрижка для определенных пород</li>
+                        <li><strong>Сезонная линька:</strong> Усиленное вычесывание весной и осенью</li>
+                    </ul>
+                `,
+                category: "care",
+                imageUrl: "https://static.insales-cdn.com/files/1/2278/35317990/original/mceu_288641621718726728282-1718726728309.png"
+            },
+            {
+                id: 6,
+                title: "Уход за зубами и ушами",
+                content: "Регулярная чистка зубов и осмотр ушей предотвращают инфекции и заболевания. Чистите зубы специальной пастой 2-3 раза в неделю.",
+                fullContent: `
+                    <h2>Уход за зубами и ушами</h2>
+                    <div class="tip-category-badge">Уход</div>
+                    <p>Регулярный уход за зубами и ушами предотвращает многие заболевания:</p>
+                    <h3>Уход за зубами:</h3>
+                    <ul>
+                        <li><strong>Чистка:</strong> 2-3 раза в неделю специальной зубной пастой для собак</li>
+                        <li><strong>Щетка:</strong> Используйте мягкую зубную щетку или напальчник</li>
+                        <li><strong>Лакомства:</strong> Специальные лакомства для чистки зубов</li>
+                        <li><strong>Регулярный осмотр:</strong> Проверяйте зубы на наличие зубного камня</li>
+                    </ul>
+                    <h3>Уход за ушами:</h3>
+                    <ul>
+                        <li><strong>Чистка:</strong> 1-2 раза в неделю специальным лосьоном</li>
+                        <li><strong>Осмотр:</strong> Регулярно проверяйте уши на наличие покраснений или выделений</li>
+                        <li><strong>После купания:</strong> Всегда просушивайте уши</li>
+                    </ul>
+                `,
+                category: "care",
+                imageUrl: "https://storage-api.petstory.ru/resize/0x0x100/97/c1/79/97c1790c33084854a9a9760bb34faf5b.jpeg"
+            },
+            {
+                id: 7,
+                title: "Профилактика блох и клещей",
+                content: "Обработку от блох и клещей следует проводить ежемесячно с марта по ноябрь. Регулярная дегельминтизация - каждые 3-4 месяца.",
+                fullContent: `
+                    <h2>Профилактика блох и клещей</h2>
+                    <div class="tip-category-badge">Профилактика</div>
+                    <p>Профилактика паразитов - важная часть заботы о здоровье собаки:</p>
+                    <ul>
+                        <li><strong>Сезон:</strong> Март - ноябрь (период активности клещей)</li>
+                        <li><strong>Частота:</strong> Ежемесячная обработка</li>
+                        <li><strong>Средства:</strong> Капли на холку, ошейники, спреи, таблетки</li>
+                        <li><strong>После прогулок:</strong> Всегда осматривайте собаку на наличие клещей</li>
+                        <li><strong>Дегельминтизация:</strong> Каждые 3-4 месяца</li>
+                    </ul>
+                `,
+                category: "prevention",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT3bCycdEuHYaXs7YIDHHyZY87GT6xW4Zxnw&s"
+            },
+            {
+                id: 8,
+                title: "Профилактика глистов",
+                content: "Дегельминтизацию проводят каждые 3 месяца. Особенно важно перед вакцинацией и вязкой.",
+                fullContent: `
+                    <h2>Профилактика глистов</h2>
+                    <div class="tip-category-badge">Профилактика</div>
+                    <p>Регулярная дегельминтизация защищает собаку от внутренних паразитов:</p>
+                    <ul>
+                        <li><strong>Частота:</strong> Каждые 3-4 месяца</li>
+                        <li><strong>Перед вакцинацией:</strong> Обязательно за 10 дней до прививки</li>
+                        <li><strong>Перед вязкой:</strong> За 2 недели до вязки</li>
+                        <li><strong>Беременным сукам:</strong> По рекомендации ветеринара</li>
+                        <li><strong>Щенкам:</strong> Первая дегельминтизация в 3 недели</li>
+                    </ul>
+                `,
+                category: "prevention",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiCFqDsTBy109moHRQSV49saIen14L3bKOJw&s"
+            },
+            {
+                id: 9,
+                title: "Первая помощь при отравлении",
+                content: "При подозрении на отравление немедленно обратитесь к ветеринару. Сохраните образец того, что съела собака, для анализа.",
+                fullContent: `
+                    <h2>Первая помощь при отравлении</h2>
+                    <div class="tip-category-badge">Первая помощь</div>
+                    <p><strong>Немедленно вызовите ветеринара! (+7 (495) 123-45-67)</strong></p>
+                    <p>Пошаговая инструкция:</p>
+                    <ol>
+                        <li><strong>Сохраните образец</strong> того, что съела собака</li>
+                        <li><strong>Не вызывайте рвоту</strong>, если собака без сознания</li>
+                        <li>При попадании яда на кожу - <strong>промойте водой</strong></li>
+                        <li>Обеспечьте <strong>доступ свежего воздуха</strong></li>
+                        <li>Как можно быстрее <strong>доставьте в клинику</strong></li>
+                    </ol>
+                    <p><strong>Симптомы отравления:</strong> Рвота, диарея, слюнотечение, нарушение координации, судороги, потеря сознания.</p>
+                `,
+                category: "firstaid",
+                imageUrl: "https://vetandlife.ru/wp-content/uploads/2023/09/noemi-macavei-katocz-c7bUIRBqapA-unsplash.jpg"
+            },
+            {
+                id: 10,
+                title: "Первая помощь при травмах",
+                content: "При травмах ограничьте движение собаки, наложите чистую повязку на рану и немедленно доставьте в клинику.",
+                fullContent: `
+                    <h2>Первая помощь при травмах</h2>
+                    <div class="tip-category-badge">Первая помощь</div>
+                    <p><strong>Основные правила:</strong></p>
+                    <ul>
+                        <li><strong>Ограничьте движение</strong> собаки</li>
+                        <li>При кровотечении - <strong>наложите давящую повязку</strong></li>
+                        <li>При переломе - <strong>иммобилизируйте конечность</strong></li>
+                        <li>При ожоге - <strong>охладите рану водой</strong></li>
+                        <li><strong>Не давайте обезболивающие</strong> без назначения врача</li>
+                        <li><strong>Немедленно доставьте</strong> в ветеринарную клинику</li>
+                    </ul>
+                `,
+                category: "firstaid",
+                imageUrl: "https://www.proplan.ru/sites/default/files/styles/image_1920x767/public/2022-09/pochemu-sobaka-hudeet%201920x767.jpg?itok=aKTBk0P8"
+            }
+        ];
+
+        // Функция для получения названия категории
+        function getCategoryName(category) {
+            const categories = {
+                'nutrition': 'Питание',
+                'vaccination': 'Вакцинация',
+                'care': 'Уход',
+                'prevention': 'Профилактика',
+                'firstaid': 'Первая помощь',
+                'all': 'Все советы'
+            };
+            return categories[category] || category;
+        }
+
+        // Функция для отображения советов
+        function renderTips(category = 'all') {
+            const container = document.getElementById('healthTipsContainer');
+            const tipsCounter = document.getElementById('tipsCounter');
+            const tipsCount = document.getElementById('tipsCount');
+            
+            // Фильтруем советы по категории
+            let filteredTips;
+            if (category === 'all') {
+                filteredTips = healthTips;
+            } else {
+                filteredTips = healthTips.filter(tip => tip.category === category);
+            }
+            
+            // Обновляем счетчик
+            if (filteredTips.length > 0) {
+                tipsCounter.style.display = 'block';
+                tipsCount.textContent = filteredTips.length;
+            } else {
+                tipsCounter.style.display = 'none';
+            }
+            
+            // Очищаем контейнер
+            container.innerHTML = '';
+            
+            // Если нет советов
+            if (filteredTips.length === 0) {
+                container.innerHTML = `
+                    <div class="no-tips-message">
+                        <i class="fas fa-search"></i>
+                        <h3>Советы не найдены</h3>
+                        <p>В этой категории пока нет советов. Попробуйте выбрать другую категорию.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Отображаем советы
+            filteredTips.forEach(tip => {
+                const tipElement = document.createElement('div');
+                tipElement.className = 'tip-card';
+                tipElement.innerHTML = `
+                    <div class="tip-image">
+                        <img src="${tip.imageUrl}" 
+                            alt="${tip.title}" loading="lazy">
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-category-badge">${getCategoryName(tip.category)}</span>
+                        <h3>${tip.title}</h3>
+                        <p>${tip.content}</p>
+                        <a href="#" class="read-more" data-tip-id="${tip.id}">
+                            Читать далее <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `;
+                container.appendChild(tipElement);
+            });
+            
+            // Добавляем обработчики для кнопок "Читать далее"
+            document.querySelectorAll('.read-more').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tipId = parseInt(this.getAttribute('data-tip-id'));
+                    showTipDetails(tipId);
+                });
+            });
+        }
+
+        // Функция для показа деталей совета
+        function showTipDetails(tipId) {
+            const tip = healthTips.find(t => t.id === tipId);
+            if (!tip) return;
+            
+            const modal = document.getElementById('healthTipModal');
+            const modalContent = document.getElementById('tipModalContent');
+            
+            modalContent.innerHTML = `
+                <h2>${tip.title}</h2>
+                <div class="tip-category-badge">${getCategoryName(tip.category)}</div>
+                <div style="margin: 20px 0;">
+                    <img src="${tip.imageUrl}" 
+                        alt="${tip.title}" style="width: 100%; border-radius: 8px;">
+                </div>
+                <div style="font-size: 1.1rem; line-height: 1.6;">
+                    ${tip.fullContent}
+                </div>
+            `;
+            
+            // Показываем модальное окно
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Закрытие модального окна
+            const closeBtn = modal.querySelector('.close-tip-modal');
+            closeBtn.onclick = function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            };
+            
+            // Закрытие при клике вне контента
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            };
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Загружаем все советы по умолчанию
+            renderTips();
+            
+            // Обработчики для кнопок категорий
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Убираем активный класс у всех кнопок
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей кнопке
+                    this.classList.add('active');
+                    
+                    // Получаем категорию
+                    const category = this.getAttribute('data-category');
+                    
+                    // Отображаем советы выбранной категории
+                    renderTips(category);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - DogHelper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Добавляем недостающие стили для страницы услуг */
+        .services-page {
+            padding: 80px 0 60px;
+            background-color: #f8f9fa;
+            min-height: calc(100vh - 300px);
+        }
+        
+        .services-page h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .service-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+            width: 100%;
+        }
+        
+        .service-features li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .service-features i {
+            color: #2ecc71;
+            margin-right: 10px;
+        }
+        
+        .btn-order {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .btn-order:hover {
+            background: linear-gradient(135deg, #2980b9, #1c5f8a);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .booking-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+        
+        .booking-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .error {
+            text-align: center;
+            color: #e74c3c;
+            padding: 20px;
+            background: #fff5f5;
+            border-radius: 8px;
+            border: 1px solid #ffcccc;
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-card,
+            .booking-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DogHelper</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+                    <a href="map.html"><i class="fas fa-map-marked-alt"></i> Карта</a>
+                    <a href="services.html" class="active"><i class="fas fa-concierge-bell"></i> Услуги</a>
+                    <a href="health.html"><i class="fas fa-heartbeat"></i> Здоровье</a>
+                    <a href="walking.html"><i class="fas fa-walking"></i> Выгул</a>
+                    <a href="community.html"><i class="fas fa-users"></i> Сообщество</a>
+                    <button class="btn-login" id="loginBtn">
+                        <i class="fas fa-user"></i> Войти
+                    </button>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="services-page">
+        <div class="container">
+            <h1>Услуги для вашего питомца</h1>
+            <p class="page-subtitle">Профессиональные услуги для здоровья и комфорта вашей собаки</p>
+            
+            <div class="services-grid" id="servicesContainer">
+                <!-- Заполнится через JS -->
+            </div>
+            
+            <div class="booking-section">
+                <h2>Заказать услугу</h2>
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-group">
+                        <label for="serviceType">Тип услуги</label>
+                        <select id="serviceType" required>
+                            <option value="">Выберите услугу</option>
+                            <option value="walking">Выгул собак</option>
+                            <option value="training">Дрессировка</option>
+                            <option value="boarding">Передержка</option>
+                            <option value="grooming">Груминг</option>
+                            <option value="vet">Ветеринар на дом</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookingDate">Дата</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookingTime">Время</label>
+                        <select id="bookingTime" required>
+                            <option value="">Выберите время</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dogName">Имя собаки</label>
+                        <input type="text" id="dogName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dogBreed">Порода</label>
+                        <input type="text" id="dogBreed">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Дополнительная информация</label>
+                        <textarea id="notes" placeholder="Особенности поведения, медицинские показания и т.д."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Ваш телефон</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn-order">Забронировать</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-paw"></i> DogHelper</h3>
+                    <p>Помогаем владельцам собак с 2025 года</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <a href="index.html">Главная</a>
+                    <a href="map.html">Карта</a>
+                    <a href="services.html">Услуги</a>
+                    <a href="health.html">Здоровье</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <a href="#">Контакты</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-envelope"></i> info@doghelper.ru</p>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 DogHelper. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+                <p class="form-link">Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Имя</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDogBreed">Порода собаки</label>
+                    <input type="text" id="regDogBreed">
+                </div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Убираем ненужную ссылку на backend.js -->
+    <script src="js/main.js"></script>
+    <script src="js/backend.js"></script>
+    <script>
+        // Локальные данные услуг (заменяем отсутствующий backend.js)
+        const servicesData = [
+            {
+                id: 1,
+                name: "Выгул собак",
+                price: "от 500 ₽/час",
+                description: "Профессиональный выгул вашего питомца в удобное для вас время."
+            },
+            {
+                id: 2,
+                name: "Дрессировка",
+                price: "от 1500 ₽/занятие",
+                description: "Индивидуальные занятия с кинологом для собак любого возраста."
+            },
+            {
+                id: 3,
+                name: "Передержка",
+                price: "от 1000 ₽/сутки",
+                description: "Комфортная передержка вашей собаки в период вашего отсутствия."
+            },
+            {
+                id: 4,
+                name: "Груминг",
+                price: "от 2000 ₽",
+                description: "Полный комплекс услуг по уходу за шерстью и внешним видом собаки."
+            },
+            {
+                id: 5,
+                name: "Ветеринар на дом",
+                price: "от 2000 ₽",
+                description: "Вызов ветеринарного врача на дом для консультации и лечения."
+            }
+        ];
+        
+        // Мапим услуги на иконки
+        const serviceIcons = {
+            1: 'fas fa-walking',
+            2: 'fas fa-graduation-cap',
+            3: 'fas fa-home',
+            4: 'fas fa-cut',
+            5: 'fas fa-user-md'
+        };
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('servicesContainer');
+            if (container) {
+                try {
+                    // Используем локальные данные вместо запроса к несуществующему backend
+                    container.innerHTML = servicesData.map(service => `
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="${serviceIcons[service.id] || 'fas fa-paw'}"></i>
+                            </div>
+                            <h3>${service.name}</h3>
+                            <p class="service-price">${service.price}</p>
+                            <p>${service.description}</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Профессиональный подход</li>
+                                <li><i class="fas fa-check"></i> Индивидуальный график</li>
+                                <li><i class="fas fa-check"></i> Отчет о выполнении</li>
+                            </ul>
+                            <button class="btn-order" data-service="${service.name}">Заказать</button>
+                        </div>
+                    `).join('');
+                    
+                    // Добавляем обработчики для кнопок заказа
+                    document.querySelectorAll('.btn-order').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const serviceName = this.getAttribute('data-service');
+                            let serviceValue = 'walking';
+                            
+                            if (serviceName.includes('Дрессировка')) serviceValue = 'training';
+                            else if (serviceName.includes('Передержка')) serviceValue = 'boarding';
+                            else if (serviceName.includes('Груминг')) serviceValue = 'grooming';
+                            else if (serviceName.includes('Ветеринар')) serviceValue = 'vet';
+                            
+                            document.getElementById('serviceType').value = serviceValue;
+                            
+                            // Прокрутка к форме
+                            document.querySelector('.booking-section').scrollIntoView({behavior: 'smooth'});
+                        });
+                    });
+                    
+                } catch (error) {
+                    console.error('Ошибка загрузки услуг:', error);
+                    container.innerHTML = '<p class="error">Не удалось загрузить услуги. Попробуйте позже.</p>';
+                }
+            }
+            
+            // Обработка формы бронирования
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const serviceType = document.getElementById('serviceType').value;
+                    const bookingDate = document.getElementById('bookingDate').value;
+                    const bookingTime = document.getElementById('bookingTime').value;
+                    const dogName = document.getElementById('dogName').value;
+                    const phone = document.getElementById('phone').value;
+                    
+                    if (!serviceType || !bookingDate || !bookingTime || !dogName || !phone) {
+                        alert('Пожалуйста, заполните все обязательные поля');
+                        return;
+                    }
+                    
+                    // Проверяем авторизацию
+                    const user = JSON.parse(localStorage.getItem('doghelper_user'));
+                    if (!user) {
+                        alert('Пожалуйста, войдите в аккаунт для бронирования услуг');
+                        const loginModal = document.getElementById('loginModal');
+                        if (loginModal) {
+                            loginModal.style.display = 'block';
+                        }
+                        return;
+                    }
+                    
+                    // Сохраняем бронирование в LocalStorage
+                    const bookings = JSON.parse(localStorage.getItem('doghelper_bookings')) || [];
+                    const newBooking = {
+                        id: bookings.length + 1,
+                        userId: user.id,
+                        serviceType: serviceType,
+                        date: bookingDate,
+                        time: bookingTime,
+                        dogName: dogName,
+                        dogBreed: document.getElementById('dogBreed').value,
+                        notes: document.getElementById('notes').value,
+                        phone: phone,
+                        status: 'pending',
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    bookings.push(newBooking);
+                    localStorage.setItem('doghelper_bookings', JSON.stringify(bookings));
+                    
+                    alert('Услуга успешно забронирована! Мы свяжемся с вами в ближайшее время.');
+                    bookingForm.reset();
+                });
+                
+                // Устанавливаем минимальную дату как сегодня
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('bookingDate').min = today;
+            }
+        });
+    </script>
+</body>
+</html>

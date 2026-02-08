@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сообщество - DogHelper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DogHelper</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+                    <a href="map.html"><i class="fas fa-map-marked-alt"></i> Карта</a>
+                    <a href="services.html"><i class="fas fa-concierge-bell"></i> Услуги</a>
+                    <a href="health.html"><i class="fas fa-heartbeat"></i> Здоровье</a>
+                    <a href="walking.html"><i class="fas fa-walking"></i> Выгул</a>
+                    <a href="community.html" class="active"><i class="fas fa-users"></i> Сообщество</a>
+                    <button class="btn-login" id="loginBtn">
+                        <i class="fas fa-user"></i> Войти
+                    </button>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="community-page">
+        <div class="container">
+            <h1>Сообщество DogHelper</h1>
+            <p class="page-subtitle">Общайтесь, делитесь опытом и находите новых друзей для вас и вашего питомца</p>
+            
+            <div class="community-container">
+                <aside class="community-sidebar">
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-calendar-alt"></i> Ближайшие события</h3>
+                        <ul class="events-list" id="eventsList">
+                            <!-- Заполнится через JS -->
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-hashtag"></i> Популярные темы</h3>
+                        <div class="popular-topics">
+                            <span class="topic-tag">#дрессировка</span>
+                            <span class="topic-tag">#здоровье</span>
+                            <span class="topic-tag">#питание</span>
+                            <span class="topic-tag">#вопросы</span>
+                            <span class="topic-tag">#фотографии</span>
+                        </div>
+                    </div>
+                </aside>
+                
+                <main class="community-main">
+                    <div class="create-post">
+                        <h2>Создать пост</h2>
+                        <form class="post-form" id="postForm">
+                            <textarea id="postContent" placeholder="Поделитесь чем-то интересным с сообществом..." required></textarea>
+                            <div class="post-actions">
+                                <div class="post-options">
+                                    <button type="button" class="option-btn" id="addPhotoBtn">
+                                        <i class="fas fa-camera"></i> Фото
+                                    </button>
+                                    <button type="button" class="option-btn">
+                                        <i class="fas fa-video"></i> Видео
+                                    </button>
+                                    <button type="button" class="option-btn">
+                                        <i class="fas fa-map-marker-alt"></i> Место
+                                    </button>
+                                </div>
+                                <button type="submit" class="btn-post">Опубликовать</button>
+                            </div>
+                            <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                        </form>
+                    </div>
+                    
+                    <div class="posts-feed" id="postsFeed">
+                        <!-- Посты будут загружены через JS -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-paw"></i> DogHelper</h3>
+                    <p>Помогаем владельцам собак с 2025 года</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <a href="index.html">Главная</a>
+                    <a href="map.html">Карта</a>
+                    <a href="services.html">Услуги</a>
+                    <a href="health.html">Здоровье</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <a href="#">Контакты</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-envelope"></i> info@doghelper.ru</p>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 DogHelper. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+                <p class="form-link">Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Имя</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDogBreed">Порода собаки</label>
+                    <input type="text" id="regDogBreed">
+                </div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/backend.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Проверяем авторизацию
+            const user = JSON.parse(localStorage.getItem('doghelper_user'));
+            
+            // Блокируем создание постов для неавторизованных
+            const postForm = document.getElementById('postForm');
+            const postContent = document.getElementById('postContent');
+            
+            if (!user) {
+                if (postForm) {
+                    postForm.style.opacity = '0.6';
+                    postContent.placeholder = 'Войдите в аккаунт, чтобы создавать посты';
+                    postContent.disabled = true;
+                    postForm.querySelector('.btn-post').disabled = true;
+                }
+            }
+            
+            // Данные событий
+            const events = [
+                {
+                    id: 1,
+                    title: "Встреча владельцев лабрадоров",
+                    date: "15 декабря, 12:00",
+                    location: "Парк Горького",
+                    participants: 24
+                },
+                {
+                    id: 2,
+                    title: "Семинар по дрессировке",
+                    date: "20 декабря, 18:00",
+                    location: "Кинологический центр",
+                    participants: 15
+                },
+                {
+                    id: 3,
+                    title: "Благотворительный забег с собаками",
+                    date: "25 декабря, 10:00",
+                    location: "Лужники",
+                    participants: 42
+                }
+            ];
+            
+            // Заполняем события
+            const eventsList = document.getElementById('eventsList');
+            if (eventsList) {
+                eventsList.innerHTML = events.map(event => `
+                    <li>
+                        <div class="event-date">${event.date}</div>
+                        <div class="event-title">${event.title}</div>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-map-marker-alt"></i> ${event.location}<br>
+                            <i class="fas fa-users"></i> ${event.participants} участников
+                        </div>
+                        <button class="btn-join" onclick="joinEvent(${event.id})">Присоединиться</button>
+                    </li>
+                `).join('');
+            }
+            
+            // Данные участников
+            const topMembers = [
+                {
+                    id: 1,
+                    name: "Анна Петрова",
+                    dogs: "2 лабрадора",
+                    posts: 42,
+                    avatar: "https://randomuser.me/api/portraits/women/32.jpg"
+                },
+                {
+                    id: 2,
+                    name: "Иван Сидоров",
+                    dogs: "Немецкая овчарка",
+                    posts: 38,
+                    avatar: "https://randomuser.me/api/portraits/men/54.jpg"
+                },
+                {
+                    id: 3,
+                    name: "Мария Иванова",
+                    dogs: "Йоркширский терьер",
+                    posts: 35,
+                    avatar: "https://randomuser.me/api/portraits/women/44.jpg"
+                },
+                {
+                    id: 4,
+                    name: "Алексей Козлов",
+                    dogs: "Хаски, Такса",
+                    posts: 28,
+                    avatar: "https://randomuser.me/api/portraits/men/22.jpg"
+                }
+            ];
+            
+            // Заполняем участников
+            const topMembersContainer = document.getElementById('topMembers');
+            if (topMembersContainer) {
+                topMembersContainer.innerHTML = topMembers.map(member => `
+                    <div class="member-item">
+                        <div class="member-avatar">
+                            <img src="${member.avatar}" alt="${member.name}">
+                        </div>
+                        <div class="member-info">
+                            <h4>${member.name}</h4>
+                            <div class="member-dogs">${member.dogs}</div>
+                            <div class="member-dogs">${member.posts} постов</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Загрузка постов сообщества
+            async function loadCommunityPosts() {
+                const postsFeed = document.getElementById('postsFeed');
+                if (!postsFeed) return;
+                
+                try {
+                    const posts = await DogHelperDB.getCommunityPosts();
+                    
+                    if (posts.length === 0) {
+                        postsFeed.innerHTML = `
+                            <div class="no-posts">
+                                <i class="fas fa-comments" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+                                <h3>Пока нет постов</h3>
+                                <p>Будьте первым, кто поделится чем-то интересным!</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    postsFeed.innerHTML = posts.map(post => {
+                        // Находим пользователя по ID
+                        const postUser = DogHelperDB.users.find(u => u.id === post.userId) || {name: 'Неизвестный пользователь'};
+                        
+                        return `
+                            <div class="post-card" data-post-id="${post.id}">
+                                <div class="post-header">
+                                    <div class="post-avatar">
+                                        <img src="https://randomuser.me/api/portraits/${post.userId % 2 === 0 ? 'women' : 'men'}/${post.userId * 10}.jpg" 
+                                             alt="${postUser.name}">
+                                    </div>
+                                    <div class="post-author">
+                                        <h3>${postUser.name}</h3>
+                                        <div class="post-date">${formatDate(post.date)}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="post-content">
+                                    ${post.content}
+                                </div>
+                                
+                                <div class="post-actions-bar">
+                                    <button class="action-btn like-btn ${post.liked ? 'liked' : ''}" onclick="likePost(${post.id})">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="like-count">${post.likes}</span>
+                                    </button>
+                                    <button class="action-btn comment-btn" onclick="toggleComments(${post.id})">
+                                        <i class="fas fa-comment"></i>
+                                        <span class="comment-count">${post.comments}</span>
+                                    </button>
+                                    <button class="action-btn share-btn">
+                                        <i class="fas fa-share"></i> Поделиться
+                                    </button>
+                                </div>
+                                
+                                <div class="comments-section" id="comments-${post.id}" style="display: none;">
+                                    <form class="comment-form" onsubmit="addComment(event, ${post.id})">
+                                        <input type="text" class="comment-input" placeholder="Напишите комментарий..." required>
+                                        <button type="submit" class="btn-comment">Отправить</button>
+                                    </form>
+                                    <div class="comments-list" id="comments-list-${post.id}">
+                                        <!-- Комментарии будут загружены динамически -->
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    
+                } catch (error) {
+                    console.error('Ошибка загрузки постов:', error);
+                    postsFeed.innerHTML = '<p class="error">Не удалось загрузить посты. Попробуйте позже.</p>';
+                }
+            }
+            
+            // Загружаем посты
+            await loadCommunityPosts();
+            
+            // Обработка создания поста
+            if (postForm && user) {
+                postForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const content = postContent.value.trim();
+                    if (!content) {
+                        alert('Введите текст поста');
+                        return;
+                    }
+                    
+                    try {
+                        const result = await DogHelperDB.addPost({
+                            userId: user.id,
+                            userName: user.name,
+                            content: content
+                        });
+                        
+                        if (result.success) {
+                            alert('Пост успешно опубликован!');
+                            postContent.value = '';
+                            await loadCommunityPosts(); // Перезагружаем посты
+                        }
+                    } catch (error) {
+                        console.error('Ошибка публикации поста:', error);
+                        alert('Не удалось опубликовать пост');
+                    }
+                });
+            }
+            
+            // Обработка кнопки добавления фото
+            const addPhotoBtn = document.getElementById('addPhotoBtn');
+            const photoUpload = document.getElementById('photoUpload');
+            
+            if (addPhotoBtn && photoUpload && user) {
+                addPhotoBtn.addEventListener('click', function() {
+                    photoUpload.click();
+                });
+                
+                photoUpload.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        alert('Фото выбрано! В реальном приложении оно будет загружено и прикреплено к посту.');
+                        // Здесь должна быть реализация загрузки фото
+                    }
+                });
+            }
+            
+            // Вспомогательные функции
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diffMs = now - date;
+                const diffMins = Math.floor(diffMs / 60000);
+                const diffHours = Math.floor(diffMs / 3600000);
+                const diffDays = Math.floor(diffMs / 86400000);
+                
+                if (diffMins < 1) return 'только что';
+                if (diffMins < 60) return `${diffMins} мин назад`;
+                if (diffHours < 24) return `${diffHours} ч назад`;
+                if (diffDays === 1) return 'вчера';
+                if (diffDays < 7) return `${diffDays} дн назад`;
+                
+                return date.toLocaleDateString('ru-RU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            
+            // Глобальные функции для взаимодействия
+            window.joinEvent = function(eventId) {
+                if (!user) {
+                    alert('Войдите в аккаунт, чтобы присоединиться к событию');
+                    const loginModal = document.getElementById('loginModal');
+                    if (loginModal) loginModal.style.display = 'block';
+                    return;
+                }
+                
+                const event = events.find(e => e.id === eventId);
+                if (event) {
+                    alert(`Вы присоединились к событию: "${event.title}"`);
+                    // Здесь должна быть логика сохранения участия
+                }
+            };
+            
+            window.likePost = async function(postId) {
+                if (!user) {
+                    alert('Войдите в аккаунт, чтобы ставить лайки');
+                    const loginModal = document.getElementById('loginModal');
+                    if (loginModal) loginModal.style.display = 'block';
+                    return;
+                }
+                
+                try {
+                    const result = await DogHelperDB.likePost(postId);
+                    if (result.success) {
+                        // Обновляем счетчик лайков
+                        const likeBtn = document.querySelector(`.post-card[data-post-id="${postId}"] .like-btn`);
+                        const likeCount = likeBtn.querySelector('.like-count');
+                        
+                        likeBtn.classList.add('liked');
+                        likeCount.textContent = result.likes;
+                        
+                        // Анимация лайка
+                        likeBtn.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            likeBtn.style.transform = 'scale(1)';
+                        }, 200);
+                    }
+                } catch (error) {
+                    console.error('Ошибка лайка:', error);
+                }
+            };
+            
+            window.toggleComments = function(postId) {
+                const commentsSection = document.getElementById(`comments-${postId}`);
+                if (commentsSection) {
+                    if (commentsSection.style.display === 'none') {
+                        commentsSection.style.display = 'block';
+                        loadComments(postId);
+                    } else {
+                        commentsSection.style.display = 'none';
+                    }
+                }
+            };
+            
+            async function loadComments(postId) {
+                // В реальном приложении здесь была бы загрузка комментариев
+                // Для демо просто покажем заглушку
+                const commentsList = document.getElementById(`comments-list-${postId}`);
+                if (commentsList) {
+                    commentsList.innerHTML = `
+                        <div class="comment-item">
+                            <div class="comment-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/23.jpg" alt="Мария">
+                            </div>
+                            <div class="comment-content">
+                                <div class="comment-author">Мария Иванова</div>
+                                <p class="comment-text">Отличный пост! Спасибо за информацию!</p>
+                            </div>
+                        </div>
+                        <div class="comment-item">
+                            <div class="comment-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Алексей">
+                            </div>
+                            <div class="comment-content">
+                                <div class="comment-author">Алексей Козлов</div>
+                                <p class="comment-text">Согласен, очень полезно!</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            window.addComment = async function(e, postId) {
+                e.preventDefault();
+                
+                if (!user) {
+                    alert('Войдите в аккаунт, чтобы оставлять комментарии');
+                    const loginModal = document.getElementById('loginModal');
+                    if (loginModal) loginModal.style.display = 'block';
+                    return;
+                }
+                
+                const input = e.target.querySelector('.comment-input');
+                const commentText = input.value.trim();
+                
+                if (!commentText) {
+                    alert('Введите текст комментария');
+                    return;
+                }
+                
+                // В реальном приложении здесь была бы отправка комментария
+                alert('Комментарий добавлен!');
+                input.value = '';
+                
+                // Обновляем счетчик комментариев
+                const commentBtn = document.querySelector(`.post-card[data-post-id="${postId}"] .comment-btn`);
+                const commentCount = commentBtn.querySelector('.comment-count');
+                const currentCount = parseInt(commentCount.textContent);
+                commentCount.textContent = currentCount + 1;
+                
+                // Добавляем новый комментарий в список
+                loadComments(postId);
+            };
+            
+            // Стили для тегов
+            const style = document.createElement('style');
+            style.textContent = `
+                .topic-tag {
+                    display: inline-block;
+                    background-color: #e8f4fc;
+                    color: #3498db;
+                    padding: 5px 12px;
+                    border-radius: 20px;
+                    margin-right: 8px;
+                    margin-bottom: 8px;
+                    font-size: 0.9rem;
+                    cursor: pointer;
+                    transition: background-color 0.3s;
+                }
+                
+                .topic-tag:hover {
+                    background-color: #d4e8f7;
+                }
+                
+                .popular-topics {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

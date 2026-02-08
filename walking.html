@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выгул собак - DogHelper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DogHelper</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+                    <a href="map.html"><i class="fas fa-map-marked-alt"></i> Карта</a>
+                    <a href="services.html"><i class="fas fa-concierge-bell"></i> Услуги</a>
+                    <a href="health.html"><i class="fas fa-heartbeat"></i> Здоровье</a>
+                    <a href="walking.html" class="active"><i class="fas fa-walking"></i> Выгул</a>
+                    <a href="community.html"><i class="fas fa-users"></i> Сообщество</a>
+                    <button class="btn-login" id="loginBtn">
+                        <i class="fas fa-user"></i> Войти
+                    </button>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="walking-page">
+        <div class="container">
+            <h1>Выгул собак</h1>
+            <p class="page-subtitle">Надежные выгульщики для вашего питомца в удобное для вас время</p>
+            
+            <div class="walking-options">
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <h3>Стандартная прогулка</h3>
+                    <p>Ежедневные прогулки для поддержания здоровья и активности</p>
+                    <div class="option-price">500 ₽ / час</div>
+                    <ul class="option-features">
+                        <li>Прогулка 1 час</li>
+                        <li>Фотоотчет для вас</li>
+                        <li>Игры и активность</li>
+                        <li>Контроль питья</li>
+                    </ul>
+                    <button class="btn-book" data-option="standard">Заказать</button>
+                </div>
+                
+                <div class="option-card popular">
+                    <div class="option-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Активная прогулка</h3>
+                    <p>Интенсивные прогулки для энергичных собак</p>
+                    <div class="option-price">700 ₽ / час</div>
+                    <ul class="option-features">
+                        <li>Интенсивная активность</li>
+                        <li>Тренировка команд</li>
+                        <li>Видеоотчет</li>
+                        <li>Работа с поводком</li>
+                        <li>Социализация с другими собаками</li>
+                    </ul>
+                    <button class="btn-book" data-option="active">Заказать</button>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Абонемент</h3>
+                    <p>Выгодный пакет на регулярные прогулки</p>
+                    <div class="option-price">12 000 ₽ / месяц</div>
+                    <ul class="option-features">
+                        <li>30 прогулок в месяц</li>
+                        <li>Фиксированный график</li>
+                        <li>Персональный выгульщик</li>
+                        <li>Скидка 20%</li>
+                        <li>Бесплатная консультация кинолога</li>
+                    </ul>
+                    <button class="btn-book" data-option="subscription">Заказать</button>
+                </div>
+            </div>
+            </div>
+            
+            <div class="booking-form-section">
+                <h2>Заказать выгул</h2>
+                <form class="walking-form" id="walkingForm">
+                    <div class="form-group">
+                        <label for="walkingOption">Тип прогулки</label>
+                        <select id="walkingOption" required>
+                            <option value="">Выберите тип</option>
+                            <option value="standard">Стандартная (500 ₽/час)</option>
+                            <option value="active">Активная (700 ₽/час)</option>
+                            <option value="subscription">Абонемент (12 000 ₽/мес)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="walkingDate">Дата</label>
+                        <input type="date" id="walkingDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="walkingTime">Время</label>
+                        <select id="walkingTime" required>
+                            <option value="">Выберите время</option>
+                            <option value="08:00">08:00</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="19:00">19:00</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="walkingDuration">Продолжительность</label>
+                        <select id="walkingDuration" required>
+                            <option value="">Выберите длительность</option>
+                            <option value="30">30 минут</option>
+                            <option value="60">1 час</option>
+                            <option value="90">1.5 часа</option>
+                            <option value="120">2 часа</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dogName">Имя собаки</label>
+                            <input type="text" id="dogName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dogBreed">Порода</label>
+                            <input type="text" id="dogBreed" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dogAge">Возраст</label>
+                            <input type="number" id="dogAge" min="0" max="30">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="walkerPreference">Предпочтительный выгульщик (опционально)</label>
+                        <select id="walkerPreference">
+                            <option value="">Любой выгульщик</option>
+                            <option value="1">Анна Петрова</option>
+                            <option value="2">Иван Сидоров</option>
+                            <option value="3">Мария Иванова</option>
+                            <option value="4">Алексей Козлов</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="walkingNotes">Особенности собаки</label>
+                        <textarea id="walkingNotes" placeholder="Поведение на прогулке, медицинские показания, предпочтения и т.д."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="walkingAddress">Адрес для встречи</label>
+                        <input type="text" id="walkingAddress" required placeholder="Улица, дом, подъезд">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn-book">Заказать выгул</button>
+                    </div>
+                </form>
+                
+                <div class="walking-rules">
+                    <h3><i class="fas fa-info-circle"></i> Правила выгула</h3>
+                    <ul>
+                        <li>Выгульщик приедет к вам в назначенное время</li>
+                        <li>Обязательно наличие поводка и намордника (если требуется)</li>
+                        <li>При отмене менее чем за 2 часа удерживается 50% стоимости</li>
+                        <li>Фотоотчет отправляется после каждой прогулки</li>
+                        <li>При необходимости даются лекарства по инструкции</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-paw"></i> DogHelper</h3>
+                    <p>Помогаем владельцам собак с 2025 года</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <a href="index.html">Главная</a>
+                    <a href="map.html">Карта</a>
+                    <a href="services.html">Услуги</a>
+                    <a href="health.html">Здоровье</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <a href="#">Контакты</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-envelope"></i> info@doghelper.ru</p>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 DogHelper. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+                <p class="form-link">Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Имя</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDogBreed">Порода собаки</label>
+                    <input type="text" id="regDogBreed">
+                </div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/backend.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Данные выгульщиков
+            const walkers = [
+                {
+                    id: 1,
+                    name: "Анна Петрова",
+                    rating: 4.9,
+                    experience: "3 года опыта",
+                    price: "500 ₽/час",
+                    description: "Специализируется на крупных породах",
+                    avatar: "https://randomuser.me/api/portraits/women/32.jpg"
+                },
+                {
+                    id: 2,
+                    name: "Иван Сидоров",
+                    rating: 4.8,
+                    experience: "2 года опыта",
+                    price: "450 ₽/час",
+                    description: "Работает с активными собаками",
+                    avatar: "https://randomuser.me/api/portraits/men/54.jpg"
+                },
+                {
+                    id: 3,
+                    name: "Мария Иванова",
+                    rating: 5.0,
+                    experience: "5 лет опыта",
+                    price: "600 ₽/час",
+                    description: "Кинолог, дрессировщик",
+                    avatar: "https://randomuser.me/api/portraits/women/44.jpg"
+                },
+                {
+                    id: 4,
+                    name: "Алексей Козлов",
+                    rating: 4.7,
+                    experience: "1 год опыта",
+                    price: "400 ₽/час",
+                    description: "Студент ветеринарного факультета",
+                    avatar: "https://randomuser.me/api/portraits/men/22.jpg"
+                }
+            ];
+            
+            // Заполнение списка выгульщиков
+            const walkersContainer = document.getElementById('walkersContainer');
+            if (walkersContainer) {
+                walkersContainer.innerHTML = walkers.map(walker => `
+                    <div class="walker-card">
+                        <div class="walker-avatar">
+                            <img src="${walker.avatar}" alt="${walker.name}">
+                        </div>
+                        <h3>${walker.name}</h3>
+                        <div class="walker-rating">
+                            ${getStarRating(walker.rating)}
+                        </div>
+                        <div class="walker-experience">${walker.experience}</div>
+                        <div class="walker-price">${walker.price}</div>
+                        <p>${walker.description}</p>
+                        <button class="btn-book" onclick="selectWalker(${walker.id}, '${walker.name}')" style="margin-top: 10px;">
+                            Выбрать
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            // Обработчики для кнопок "Заказать" в карточках опций
+            document.querySelectorAll('.btn-book[data-option]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const option = this.getAttribute('data-option');
+                    const optionNames = {
+                        'standard': 'Стандартная (500 ₽/час)',
+                        'active': 'Активная (700 ₽/час)',
+                        'subscription': 'Абонемент (12 000 ₽/мес)'
+                    };
+                    
+                    document.getElementById('walkingOption').value = option;
+                    
+                    // Прокрутка к форме
+                    document.querySelector('.booking-form-section').scrollIntoView({behavior: 'smooth'});
+                });
+            });
+            
+            // Обработка формы заказа выгула
+            const walkingForm = document.getElementById('walkingForm');
+            if (walkingForm) {
+                walkingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Проверяем авторизацию
+                    const user = JSON.parse(localStorage.getItem('doghelper_user'));
+                    if (!user) {
+                        alert('Пожалуйста, войдите в аккаунт для заказа выгула');
+                        const loginModal = document.getElementById('loginModal');
+                        if (loginModal) {
+                            loginModal.style.display = 'block';
+                        }
+                        return;
+                    }
+                    
+                    const walkingOption = document.getElementById('walkingOption').value;
+                    const walkingDate = document.getElementById('walkingDate').value;
+                    const walkingTime = document.getElementById('walkingTime').value;
+                    const walkingDuration = document.getElementById('walkingDuration').value;
+                    const dogName = document.getElementById('dogName').value;
+                    const dogBreed = document.getElementById('dogBreed').value;
+                    const walkingAddress = document.getElementById('walkingAddress').value;
+                    
+                    if (!walkingOption || !walkingDate || !walkingTime || !walkingDuration || !dogName || !dogBreed || !walkingAddress) {
+                        alert('Пожалуйста, заполните все обязательные поля');
+                        return;
+                    }
+                    
+                    // Сохраняем заказ в LocalStorage
+                    const walkingOrders = JSON.parse(localStorage.getItem('doghelper_walking_orders')) || [];
+                    const newOrder = {
+                        id: walkingOrders.length + 1,
+                        userId: user.id,
+                        userName: user.name,
+                        option: walkingOption,
+                        date: walkingDate,
+                        time: walkingTime,
+                        duration: walkingDuration,
+                        dogName: dogName,
+                        dogBreed: dogBreed,
+                        dogAge: document.getElementById('dogAge').value,
+                        walkerPreference: document.getElementById('walkerPreference').value,
+                        notes: document.getElementById('walkingNotes').value,
+                        address: walkingAddress,
+                        status: 'pending',
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    walkingOrders.push(newOrder);
+                    localStorage.setItem('doghelper_walking_orders', JSON.stringify(walkingOrders));
+                    
+                    alert('Выгул успешно заказан! Выгульщик свяжется с вами для подтверждения.');
+                    walkingForm.reset();
+                    
+                    // Устанавливаем минимальную дату как сегодня
+                    const today = new Date().toISOString().split('T')[0];
+                    document.getElementById('walkingDate').min = today;
+                });
+                
+                // Устанавливаем минимальную дату как сегодня
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('walkingDate').min = today;
+            }
+            
+            // Функция выбора выгульщика
+            window.selectWalker = function(walkerId, walkerName) {
+                document.getElementById('walkerPreference').value = walkerId;
+                alert(`Вы выбрали выгульщика: ${walkerName}`);
+                
+                // Прокрутка к форме
+                document.querySelector('.booking-form-section').scrollIntoView({behavior: 'smooth'});
+            };
+            
+            // Функция для отображения рейтинга звездами
+            function getStarRating(rating) {
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= Math.floor(rating)) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else if (i === Math.ceil(rating) && rating % 1 !== 0) {
+                        stars += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                return stars + ` ${rating}`;
+            }
+        });
+    </script>
+</body>
+</html>
